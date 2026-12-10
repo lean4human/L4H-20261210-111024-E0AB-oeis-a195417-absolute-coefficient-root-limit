@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p(x)=1+x-x^3$ in $\\mathbb{Z}[x]$.",
+      "id": "polynomial",
+      "lean_fragment": "let p : ℤ[X] := 1 + X - X ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, define the term of OEIS A195417 by\n$$\na(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.\n$$",
+      "id": "coefficient-sum",
+      "lean_fragment": "let a : ℕ → ℕ := fun n =>\n    ∑ j ∈ Finset.range (3 * n + 1), ((p ^ n).coeff j).natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[x^j]$ extracts the coefficient of $x^j$. The absolute value is taken on each integer coefficient before summation.",
+      "id": "coefficientwise-absolute-value",
+      "lean_fragment": "∑ j ∈ Finset.range (3 * n + 1), ((p ^ n).coeff j).natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts with $a(0)=1$. Take real roots for $n\\ge 1$, with $n$ tending to infinity through all positive integer indices.",
+      "id": "initial-term-and-root-domain",
+      "lean_fragment": "let a : ℕ → ℕ := fun n =>\n    ∑ j ∈ Finset.range (3 * n + 1), ((p ^ n).coeff j).natAbs\n  Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / (n : ℝ))) atTop\n    (𝓝 (Real.sqrt ((97 + 26 * Real.sqrt 13) / 27)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry asks for the exact limit of the real $n$th roots. Show that\n$$\n\\lim_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{Z}_{>0}}}a(n)^{1/n}\n=\\sqrt{\\frac{97+26\\sqrt{13}}{27}}.\n$$",
+      "id": "exact-root-limit",
+      "lean_fragment": "Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / (n : ℝ))) atTop\n    (𝓝 (Real.sqrt ((97 + 26 * Real.sqrt 13) / 27)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-efc7dbcf716b34fcb81bd874b75928cb808ec4cc",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the exact real nth-root limit of the full coefficientwise absolute sum. The pinned TrureTuring theorem resolves this exact limit along the full sequence.",
+      "credit": "OEIS A195417 credits the entry to Paul D. Hanna on 17 September 2011. The question appears in the first comment of revision 11, dated 5 January 2023. The comment has no separate byline or date. The exact radical and its Lean proof are credited to the pinned TrureTuring theorem.",
+      "motivation": "The first comment of OEIS A195417 asks for the exact exponential growth rate of the sums of absolute coefficients of powers of a fixed polynomial.",
+      "statement": "Let $p(x)=1+x-x^3$ in $\\mathbb{Z}[x]$. For each nonnegative integer $n$, define the term of OEIS A195417 by\n$$\na(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.\n$$\nThe entry asks for the exact limit of the real $n$th roots. Show that\n$$\n\\lim_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{Z}_{>0}}}a(n)^{1/n}\n=\\sqrt{\\frac{97+26\\sqrt{13}}{27}}.\n$$",
+      "title": "The nth-root limit of the absolute coefficient sum in OEIS A195417"
+    },
+    "zh": {
+      "contribution": "冻结目标给出完整系数绝对值和的实数 n 次方根极限。固定版本的 TrureTuring 声明证明了沿全部正整数下标收敛到该根式。",
+      "credit": "OEIS A195417 的条目署名为 Paul D. Hanna，日期为 2011 年 9 月 17 日。第一条注释见于 2023 年 1 月 5 日的第 11 版，注释本身没有独立署名或日期。精确根式及其 Lean 证明引用 TrureTuring 的固定声明。",
+      "motivation": "固定多项式各次幂的系数绝对值和具有指数增长率。OEIS A195417 的第一条注释询问这一增长率的精确值。",
+      "statement": "设 $p(x)=1+x-x^3\\in\\mathbb{Z}[x]$。对每个非负整数 $n$，定义 OEIS A195417 的第 $n$ 项\n$$\na(n)=\\sum_{j=0}^{3n}\\left|[x^j]p(x)^n\\right|.\n$$\n原条目询问实数 $n$ 次方根的精确极限。证明\n$$\n\\lim_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{Z}_{>0}}}a(n)^{1/n}\n=\\sqrt{\\frac{97+26\\sqrt{13}}{27}}.\n$$",
+      "title": "OEIS A195417 系数绝对值和的开根极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111024-E0AB-oeis-a195417-absolute-coefficient-root-limit",
+  "review_scope": {
+    "boundary_cases": "At zero the polynomial power is one and the sum has one term. Indices at least one form an eventual tail of atTop, so the value of the root map at zero has no effect on the limit.",
+    "correspondence": {
+      "conclusion": "The full real nth-root sequence converges to the positive square root of the fraction with numerator 97 + 26 times the square root of 13 and denominator 27.",
+      "correspondence": "Lean takes coeff then natAbs over Finset.range (3 * n + 1), casts the sum to the reals, and states Tendsto atTop into the neighborhood of the exact radical.",
+      "definitions": "The polynomial is 1 + X − X³ over the integers. For each natural n, sum the integer coefficient magnitudes from degree zero through degree 3n.",
+      "hypotheses": "This is an unconditional statement about a fixed polynomial and sequence. The sequence starts at zero, and natural indices at least one form the tail for the ordinary real roots.",
+      "reviewer": "site-review-8DtfsDJuhD6G-fuPg_sjQxHJH8GcSv48HWhAlVQrnDc",
+      "scope": "The first %C and its numerical examples identify the root-limit question. The second %C contains the separate successive-ratio and attractor topics.",
+      "source_statement": "OEIS A195417 internal revision 11 gives the coefficient sum in %N and asks for the exact real nth-root limit in its first %C. Its decimal estimate is numerical evidence."
+    },
+    "dependencies": "The target uses Mathlib polynomials, finite sums, natural magnitudes, real powers and convergence filters. Solution.lean separately imports the fixed TrureTuring A195417RootLimit module.",
+    "domains": "The polynomial coefficients are integers, indices and their coefficient magnitude sums are naturals, and the roots and exact limit lie in the reals.",
+    "nonvacuity": "The sequence is explicitly defined for every natural index. The constant coefficient supplies a contribution of one for every index, so the real nth root is defined for every positive index.",
+    "preparer": "site-publication-efc7dbcf716b34fcb81bd874b75928cb808ec4cc",
+    "reviewer": "site-review-8DtfsDJuhD6G-fuPg_sjQxHJH8GcSv48HWhAlVQrnDc",
+    "source_sha256": "795dcda86397d6b7b43e3ea7c8c0f74125bd91db802165837da5c2c951d4121b",
+    "target_digest": "167bf508d6e8359fca4d578915052871cc13ed074bc730225004d18a89f38e78"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A195417, internal revision 11 (5 January 2023, 04:41:38), first %C comment, “What is the limit a(n)^(1/n)?” The %N line defines the coefficient sum, %O starts the sequence at zero, and %A credits Paul D. Hanna on 17 September 2011.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credited to Paul D. Hanna poses the root-limit question and reports numerical estimates. TrureTuring gives the full natural-index convergence to the exact radical in D5.S3.Analytic.Polynomial.A195417RootLimit.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "efc7dbcf716b34fcb81bd874b75928cb808ec4cc",
+    "sha256": "795dcda86397d6b7b43e3ea7c8c0f74125bd91db802165837da5c2c951d4121b"
+  },
+  "source_digest": "795dcda86397d6b7b43e3ea7c8c0f74125bd91db802165837da5c2c951d4121b",
+  "sources": {
+    "README.md": {
+      "sha256": "795dcda86397d6b7b43e3ea7c8c0f74125bd91db802165837da5c2c951d4121b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Filter\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  let p : ℤ[X] := 1 + X - X ^ 3\n  let a : ℕ → ℕ := fun n =>\n    ∑ j ∈ Finset.range (3 * n + 1), ((p ^ n).coeff j).natAbs\n  Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / (n : ℝ))) atTop\n    (𝓝 (Real.sqrt ((97 + 26 * Real.sqrt 13) / 27)))\n",
+    "state": "preparing",
+    "target_digest": "167bf508d6e8359fca4d578915052871cc13ed074bc730225004d18a89f38e78"
+  },
+  "target_id": "proposition"
+}

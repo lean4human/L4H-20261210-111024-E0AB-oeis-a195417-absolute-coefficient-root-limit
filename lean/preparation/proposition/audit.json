@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree two is absent and the constant coefficient is one. The zeroth power is the constant polynomial one.",
+      "clause": "polynomial",
+      "conclusion": "The stated formula fixes the base in p ^ n for every term of the sequence.",
+      "definitions": "The coefficients in degrees zero, one and three are 1, 1 and −1, and ℤ[X] fixes the integer coefficient ring.",
+      "dependencies": "The definition uses Mathlib polynomials over integers, the indeterminate X, and subtraction.",
+      "hypotheses": "The %N line gives the polynomial directly. Integer coefficients and natural powers preserve the polynomial over the integers.",
+      "nonvacuity": "The explicit polynomial exists in ℤ[X], and its leading coefficient −1 makes its degree three.",
+      "quantifiers": "One polynomial is fixed throughout. All sequence terms use that same polynomial.",
+      "scope_and_credit": "OEIS revision 11 %N at HTML line 157 gives the polynomial. The pinned module defines the same polynomial at line 26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. At n = 0 the range contains only the constant coefficient of one.",
+      "clause": "coefficient-sum",
+      "conclusion": "The sum defines the absolute coefficient total for the entire row, as required by the OEIS entry.",
+      "definitions": "Finset.range (3 * n + 1) includes 3n. The summand extracts coefficient j from p ^ n and takes its natural magnitude.",
+      "dependencies": "The definition uses Mathlib polynomial exponentiation, coeff, Finset.range and Int.natAbs.",
+      "hypotheses": "The polynomial power has degree at most 3n, so coefficients above the finite range contribute zero.",
+      "nonvacuity": "The range always contains zero. The constant coefficient of every power equals one, so the sum is positive.",
+      "quantifiers": "The sequence covers every n : ℕ. The sum covers precisely the natural j with 0 ≤ j ≤ 3n.",
+      "scope_and_credit": "OEIS %N and %O give the sum and initial index, and %e lists the first rows. The pinned module defines the same sum at line 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient contributes zero. The constant coefficient contributes one, including when n = 0.",
+      "clause": "coefficientwise-absolute-value",
+      "conclusion": "The absolute value is applied to each coefficient before the summands are added.",
+      "definitions": "The notation [x^j] denotes coeff j. The subsequent natAbs computes the magnitude of that signed integer.",
+      "dependencies": "Mathlib supplies coefficient extraction and the integer natural absolute value operation.",
+      "hypotheses": "A natural power of the given integer polynomial has signed integer coefficients, for which natAbs is exact.",
+      "nonvacuity": "At n = 1 the source row [1,1,0,−1] gives the sequence value three.",
+      "quantifiers": "Extraction and absolute value apply separately to each coefficient index for every natural n.",
+      "scope_and_credit": "OEIS %N and %e at HTML lines 157 and 169–199 specify coefficientwise magnitudes. Upstream line 29 uses the same operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the coefficient sum is one. A change at that index leaves natural atTop convergence invariant.",
+      "clause": "initial-term-and-root-domain",
+      "conclusion": "Lean uses a totalized map at all natural indices whose atTop limit equals the limit on the positive indices.",
+      "definitions": "At zero, p ^ 0 = 1. At positive indices the real power uses the reciprocal of the real cast of n.",
+      "dependencies": "The pinned proof uses the eventual condition 1 ≤ n in the atTop filter at lines 177 and 183.",
+      "hypotheses": "The offset starts at zero. The ordinary real nth root is used for positive n, and a(n) is always positive.",
+      "nonvacuity": "Positive natural indices are cofinal, and every corresponding sequence term has an ordinary real nth root.",
+      "quantifiers": "The sequence has all natural indices beginning at zero. Positive indices form the full tail used in the limit.",
+      "scope_and_credit": "OEIS %O and the zero %e row fix the initial term. The first %C supplies the question about the positive-index roots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite initial indices are irrelevant to atTop. The radicand is positive and Real.sqrt selects the nonnegative root.",
+      "clause": "exact-root-limit",
+      "conclusion": "Tendsto asserts existence and equality of the full real limit to the exact radical printed in the frozen statement.",
+      "definitions": "Lean casts the sum into ℝ, uses reciprocal real exponent, and takes the real neighborhood of the exact radical.",
+      "dependencies": "The target uses real rpow, Real.sqrt and Tendsto. The fixed theorem covers it after unfolding the polynomial and the sum.",
+      "hypotheses": "The fixed polynomial and coefficient sum are the setup, with the positive-index ordinary roots on an eventual tail.",
+      "nonvacuity": "The constant term ensures a(n) is at least one, so each positive-index root is defined and the real limit is unique.",
+      "quantifiers": "There is one unconditional limit along all sufficiently large natural indices, with no subsequence restriction.",
+      "scope_and_credit": "The first %C poses the question and reports an estimate. The exact value and its proof are credited to the pinned TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c061396070bee48b86190277ed0cd0d024cf99e207d105d355d3258fd889d9b",
+  "repository": "lean4human/L4H-20261210-111024-E0AB-oeis-a195417-absolute-coefficient-root-limit",
+  "reviewer_operation": "site-review-8DtfsDJuhD6G-fuPg_sjQxHJH8GcSv48HWhAlVQrnDc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the first %C of OEIS A195417 revision 11 against %N, %O and the %e coefficient rows and numerical root observations. The five anchored clauses cover the fixed polynomial, the sum for every natural index, coefficient extraction and individual absolute values, the indexing conventions at zero and on the positive tail, and existence and exact value of the full real limit. Both decoded translations agree with the frozen target. The second %C gives separate successive-ratio topics. The pinned TrureTuring theorem supplies the exact radical.",
+  "source_digest": "795dcda86397d6b7b43e3ea7c8c0f74125bd91db802165837da5c2c951d4121b",
+  "target_id": "proposition"
+}
