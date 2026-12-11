@@ -24,6 +24,30 @@
           "value": "这个极限确定了该多项式各次幂的系数绝对值和的指数增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the polynomial power is one and the sum has one term. Indices at least one form an eventual tail of atTop, so the value of the root map at zero has no effect on the limit.",
+        "correspondence": {
+          "conclusion": "The full real nth-root sequence converges to the positive square root of the fraction with numerator 97 + 26 times the square root of 13 and denominator 27.",
+          "correspondence": "Lean takes coeff then natAbs over Finset.range (3 * n + 1), casts the sum to the reals, and states Tendsto atTop into the neighborhood of the exact radical.",
+          "definitions": "The polynomial is 1 + X − X³ over the integers. For each natural n, sum the integer coefficient magnitudes from degree zero through degree 3n.",
+          "hypotheses": "This is an unconditional statement about a fixed polynomial and sequence. The sequence starts at zero, and natural indices at least one form the tail for the ordinary real roots.",
+          "reviewer": "site-review-8DtfsDJuhD6G-fuPg_sjQxHJH8GcSv48HWhAlVQrnDc",
+          "scope": "The first %C and its numerical examples identify the root-limit question. The second %C contains the separate successive-ratio and attractor topics.",
+          "source_statement": "OEIS A195417 internal revision 11 gives the coefficient sum in %N and asks for the exact real nth-root limit in its first %C. Its decimal estimate is numerical evidence."
+        },
+        "dependencies": "The target uses Mathlib polynomials, finite sums, natural magnitudes, real powers and convergence filters. Solution.lean separately imports the fixed TrureTuring A195417RootLimit module.",
+        "domains": "The polynomial coefficients are integers, indices and their coefficient magnitude sums are naturals, and the roots and exact limit lie in the reals.",
+        "evidence": {
+          "audit_sha256": "9d0d7d415a4e41795d48ac23e7b4bf9a44861687e391fdbbcf91f08399f33f13",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c061396070bee48b86190277ed0cd0d024cf99e207d105d355d3258fd889d9b"
+        },
+        "nonvacuity": "The sequence is explicitly defined for every natural index. The constant coefficient supplies a contribution of one for every index, so the real nth root is defined for every positive index.",
+        "preparer": "site-publication-efc7dbcf716b34fcb81bd874b75928cb808ec4cc",
+        "reviewer": "site-review-8DtfsDJuhD6G-fuPg_sjQxHJH8GcSv48HWhAlVQrnDc",
+        "source_sha256": "795dcda86397d6b7b43e3ea7c8c0f74125bd91db802165837da5c2c951d4121b",
+        "target_digest": "167bf508d6e8359fca4d578915052871cc13ed074bc730225004d18a89f38e78"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "efc7dbcf716b34fcb81bd874b75928cb808ec4cc",
         "sha256": "795dcda86397d6b7b43e3ea7c8c0f74125bd91db802165837da5c2c951d4121b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "167bf508d6e8359fca4d578915052871cc13ed074bc730225004d18a89f38e78"
     }
   }
